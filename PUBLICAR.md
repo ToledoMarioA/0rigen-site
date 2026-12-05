@@ -12,6 +12,7 @@
 | Registrador | GoDaddy (expira 2027-12-05; transferible desde ~3-feb-2027) |
 | DNS | Cloudflare · `novalee.ns.cloudflare.com` · `odin.ns.cloudflare.com` |
 | Registros | 4 `A` + 4 `AAAA` (apex) · `CNAME www` · `TXT _dmarc` — todos **DNS only** |
+| Fondo | Imagen fija de página completa con iris que siguen al cursor |
 | Hosting | GitHub Pages · repo `ToledoMarioA/0rigen-site` · branch `main` · `/ (root)` |
 | Certificado | Let's Encrypt `CN=0rigen.com` · SAN `0rigen.com` + `www.0rigen.com` · vence 2027-03-05 (renovación automática) |
 | HTTP | `http://` → 301 → `https://` (Enforce HTTPS activo) |

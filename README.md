@@ -1,12 +1,14 @@
 # ORIGEN · sitio para 0rigen.com
 
 Landing de una página, sin dependencias ni build step: HTML + CSS + un poco de JS.
-Diseñada con la imagen que enviaste como fondo del hero (`assets/hero-bg.webp`), con dos iris que siguen al cursor.
+Con un fondo fijo de página completa (`assets/hero-bg.webp`) que se queda detrás de todo el contenido, y dos iris que siguen al cursor.
 
 > **Para publicar:** sigue [PUBLICAR.md](PUBLICAR.md). Ahí está el paso a paso para GitHub Pages,
 el cambio de DNS y cómo salir de GoDaddy por completo.
 
 ![Vista previa](preview-desktop.jpg)
+
+![Página completa](preview-full.jpg)
 
 ## Archivos
 
