@@ -1,16 +1,41 @@
 # Publicar en GitHub Pages y arreglar HTTPS + www
 
-Objetivo: que `https://0rigen.com` y `https://www.0rigen.com` sirvan este sitio con
-certificado válido, servido por GitHub, sin usar el hosting de GoDaddy.
+> **Estado: publicado y funcionando (5-dic-2026).** El sitio vive en GitHub Pages, el DNS está en
+> Cloudflare, `https://0rigen.com` y `https://www.0rigen.com` validan con un certificado que cubre
+> ambos nombres, y `hola@0rigen.com` se reenvía al Gmail del titular.
+> Este documento queda como registro de lo que se hizo y como guía si hay que rehacerlo.
 
-| Problema actual | Cómo se resuelve |
+## Estado actual
+
+| Pieza | Valor |
 |---|---|
-| El sitio lo sirve GoDaddy Website Builder ("Flautas De La Abuela") | GitHub Pages |
-| `https://www.0rigen.com` da error de certificado (el cert solo cubre `0rigen.com`) | GitHub emite el certificado para el dominio y su variante `www`, y redirige `www` → `0rigen.com` |
-| `http://` no fuerza HTTPS | Opción **Enforce HTTPS** de Pages |
-| Dependencia de GoDaddy | Fase 7: DNS en Cloudflare y, después del 3-feb-2027, registrar el dominio ahí |
+| Registrador | GoDaddy (expira 2027-12-05; transferible desde ~3-feb-2027) |
+| DNS | Cloudflare · `novalee.ns.cloudflare.com` · `odin.ns.cloudflare.com` |
+| Registros | 4 `A` + 4 `AAAA` (apex) · `CNAME www` · `TXT _dmarc` — todos **DNS only** |
+| Hosting | GitHub Pages · repo `ToledoMarioA/0rigen-site` · branch `main` · `/ (root)` |
+| Certificado | Let's Encrypt `CN=0rigen.com` · SAN `0rigen.com` + `www.0rigen.com` · vence 2027-03-05 (renovación automática) |
+| HTTP | `http://` → 301 → `https://` (Enforce HTTPS activo) |
+| `www` | 301 → `https://0rigen.com/` |
+| Correo | Email Routing · MX `route1/2/3.mx.cloudflare.net` · `hola@` → Gmail verificado |
+| DMARC | `p=quarantine` · `rua` todavía en `onsecureserver.net` (pendiente) |
+
+Verificación rápida de todo lo anterior:
+
+```bash
+./verificar.sh
+```
+
+### Pendientes conocidos
+
+- Cambiar el `rua` del `TXT _dmarc` a una dirección propia (`dmarc@0rigen.com` reenviada).
+- Valorar Formspree para que el formulario llegue por correo en vez de abrir WhatsApp.
+- Transferir el registro a Cloudflare Registrar a partir de febrero de 2027.
+- Regenerar `preview-desktop.png` / `preview-mobile.png` (muestran el WhatsApp anterior).
 
 ---
+
+## Cómo se hizo (registro)
+
 
 ## Fase 0 · Requisitos
 
