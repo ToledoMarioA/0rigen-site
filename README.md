@@ -8,8 +8,6 @@ el cambio de DNS y cómo salir de GoDaddy por completo.
 
 ![Vista previa](preview-desktop.jpg)
 
-![Página completa](preview-full.jpg)
-
 ## Archivos
 
 | Archivo | Para qué sirve |
