@@ -2,3 +2,5 @@
 .DS_Store
 *.zip
 .tmp-chrome/
+# copias locales de macOS
+Copia de *
