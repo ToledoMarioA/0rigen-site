@@ -73,7 +73,7 @@ case "$hcode" in
   *) warn_ "http:// responde ${hcode} (posible caché DNS local)" ;;
 esac
 
-ncode=$(curl -sS -o /dev/null -w '%{http_code}' -m 15 --resolve "${DOMAIN}:80:${IP}" "http://${DOMAIN}/no-existe" 2>/dev/null); ncode=${ncode:-000}
+ncode=$(curl -sS -o /dev/null -w '%{http_code}' -m 15 --resolve "${DOMAIN}:443:${IP}" "https://${DOMAIN}/no-existe" 2>/dev/null); ncode=${ncode:-000}
 [ "$ncode" = "404" ] && ok_ "URL inexistente devuelve 404" || warn_ "URL inexistente devuelve ${ncode}"
 
 p "\n== Resumen =="
