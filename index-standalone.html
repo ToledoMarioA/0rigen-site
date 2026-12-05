@@ -626,8 +626,23 @@
       v.innerHTML =
         '<source src="assets/hero-loop.webm" type="video/webm">' +
         '<source src="assets/hero-loop.mp4" type="video/mp4">';
+      v.loop = true;
       v.load();
       v.play().catch(() => {});
+
+      // red de seguridad: algunos navegadores se quedan clavados en el último cuadro
+      // o pausan el video cuando el elemento queda tapado por el contenido
+      setInterval(() => {
+        if (!v.duration) return;
+        if (v.ended || v.currentTime >= v.duration - 0.2) {
+          try { v.currentTime = 0; } catch (e) {}
+        }
+        if (v.paused) v.play().catch(() => {});
+      }, 400);
+
+      v.addEventListener("pause", () => {
+        setTimeout(() => { if (v.paused) v.play().catch(() => {}); }, 300);
+      });
     };
 
     const checkBattery = (b) => {
