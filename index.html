@@ -155,12 +155,13 @@
     -webkit-mask-image:radial-gradient(ellipse 82% 96% at 52% 46%,#000 52%,rgba(0,0,0,.65) 76%,transparent 100%);
     mask-image:radial-gradient(ellipse 82% 96% at 52% 46%,#000 52%,rgba(0,0,0,.65) 76%,transparent 100%);
   }
-  .face img{
+  .face img, .bgvid{
     width:100%;height:100%;object-fit:cover;display:block;
     filter:blur(.6px) saturate(.95) brightness(.96) contrast(1.02);
     transform:scale(1.02);
     animation:breathe 34s ease-in-out infinite alternate;
   }
+  .bgvid{background:transparent}
   @keyframes breathe{
     from{transform:scale(1.02) translate3d(0,0,0)}
     to{transform:scale(1.055) translate3d(-0.6%,-0.4%,0)}
@@ -327,7 +328,8 @@
 <body>
 <div class="site-bg" aria-hidden="true">
     <div class="face" id="face">
-      <img src="assets/hero-bg.webp" alt="" width="2400" height="1350" fetchpriority="high" decoding="async">
+      <video class="bgvid" muted loop playsinline preload="none"
+             poster="assets/hero-bg.webp" width="1280" height="720" aria-hidden="true"></video>
     </div>
     <div class="site-scrim"></div>
   </div>
@@ -610,6 +612,41 @@
   // ---- year ----
   document.getElementById("year").textContent = new Date().getFullYear();
 
+
+
+  // ---- video de fondo, solo si el dispositivo lo aguanta ----
+  (() => {
+    const v = document.querySelector(".bgvid");
+    if (!v) return;
+    const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const conn = navigator.connection || navigator.mozConnection || navigator.webkitConnection;
+    const saveData = !!(conn && conn.saveData);
+    const small = innerWidth < 900;
+
+    const enable = () => {
+      v.innerHTML =
+        '<source src="assets/hero-loop.webm" type="video/webm">' +
+        '<source src="assets/hero-loop.mp4" type="video/mp4">';
+      v.load();
+      v.play().catch(() => {});
+    };
+
+    const checkBattery = (b) => {
+      if (!b) return true;
+      const low = b.level <= 0.25 && !b.charging;
+      return !low;
+    };
+
+    if (reduce || saveData || small) return;              // se queda el póster
+
+    if (navigator.getBattery) {
+      navigator.getBattery()
+        .then((b) => { if (checkBattery(b)) enable(); })
+        .catch(() => enable());
+    } else {
+      enable();
+    }
+  })();
 
   // ---- parallax leve del fondo con el cursor ----
   const face = document.getElementById("face");
