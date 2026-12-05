@@ -35,7 +35,7 @@ el cambio de DNS y cómo salir de GoDaddy por completo.
    enlace visible `wa.me/...`. Si más adelante quieres recibirlo por correo o en un CRM, crea un
    formulario gratis en [Formspree](https://formspree.io) y pega la URL en `CONFIG.formEndpoint`:
    el sitio hará `POST` automáticamente y dejará de abrir WhatsApp.
-3. **El WhatsApp es de ejemplo** (`+52 55 0000 0000`). Cámbialo en el enlace `wa.me/...`.
+3. **WhatsApp configurado:** `+52 55 1008 8414` (`wa.me/525510088414`). Está en el HTML (`CONFIG.whatsapp` y el enlace de contacto) y en el formulario, que abre WhatsApp con el mensaje ya escrito.
 
 ## Cómo publicar
 
