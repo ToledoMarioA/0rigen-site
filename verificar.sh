@@ -41,7 +41,7 @@ if grep -qx "$IP" <<<"$a_records"; then
 fi
 
 p "\n== Sitio en GitHub Pages =="
-title=$(curl -sS -m 20 --resolve "${DOMAIN}:80:${IP}" "http://${DOMAIN}/" 2>/dev/null | grep -o -i '<title>[^<]*</title>' | head -1)
+title=$(curl -sSL -m 20 --resolve "${DOMAIN}:443:${IP}" "https://${DOMAIN}/" 2>/dev/null | grep -o -i '<title>[^<]*</title>' | head -1)
 [ -n "$title" ] && ok_ "el apex sirve el sitio: ${title}" \
                 || fail_ "el apex no devuelve HTML desde GitHub"
 
