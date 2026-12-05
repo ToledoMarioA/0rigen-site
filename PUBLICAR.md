@@ -16,7 +16,7 @@
 | Certificado | Let's Encrypt `CN=0rigen.com` · SAN `0rigen.com` + `www.0rigen.com` · vence 2027-03-05 (renovación automática) |
 | HTTP | `http://` → 301 → `https://` (Enforce HTTPS activo) |
 | `www` | 301 → `https://0rigen.com/` |
-| Correo | Email Routing · MX `route1/2/3.mx.cloudflare.net` · `hola@` → Gmail verificado |
+| Correo | Email Routing · MX `route1/2/3.mx.cloudflare.net` · `hola@` + **catch-all** → Gmail verificado |
 | DMARC | `p=quarantine` · `rua` todavía en `onsecureserver.net` (pendiente) |
 
 Verificación rápida de todo lo anterior:
@@ -27,7 +27,7 @@ Verificación rápida de todo lo anterior:
 
 ### Pendientes conocidos
 
-- Cambiar el `rua` del `TXT _dmarc` a una dirección propia (`dmarc@0rigen.com` reenviada).
+- Cambiar el `rua` del `TXT _dmarc` a `dmarc@0rigen.com` (el catch-all ya lo reenvía al Gmail).
 - Valorar Formspree para que el formulario llegue por correo en vez de abrir WhatsApp.
 - Transferir el registro a Cloudflare Registrar a partir de febrero de 2027.
 - Regenerar `preview-desktop.png` / `preview-mobile.png` (muestran el WhatsApp anterior).
