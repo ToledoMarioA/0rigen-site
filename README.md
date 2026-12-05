@@ -1,12 +1,12 @@
 # ORIGEN · sitio para 0rigen.com
 
 Landing de una página, sin dependencias ni build step: HTML + CSS + un poco de JS.
-Diseñada con la imagen que enviaste (`assets/hero-origen.webp`) como pieza principal.
+Diseñada con la imagen que enviaste como fondo del hero (`assets/hero-bg.webp`), con dos iris que siguen al cursor.
 
 > **Para publicar:** sigue [PUBLICAR.md](PUBLICAR.md). Ahí está el paso a paso para GitHub Pages,
 el cambio de DNS y cómo salir de GoDaddy por completo.
 
-![Vista previa](preview-desktop.png)
+![Vista previa](preview-desktop.jpg)
 
 ## Archivos
 
@@ -14,7 +14,8 @@ el cambio de DNS y cómo salir de GoDaddy por completo.
 |---|---|
 | `index.html` | El sitio (versión normal, imagen aparte). **Es el que se publica.** |
 | `index-standalone.html` | El mismo sitio con la imagen incrustada en base64: un solo archivo, ~110 KB. Útil si tu hosting solo acepta subir un HTML. |
-| `assets/hero-origen.webp` | La imagen del hero (639×382). |
+| `assets/hero-bg.webp` | Fondo del hero sin texto (1008×608), generado a partir de la imagen original con las leyendas eliminadas. |
+| `assets/og-image.jpg` | Imagen para redes sociales (1200×630). |
 | `favicon.svg` | Ícono de pestaña. |
 | `404.html` | Página de error. |
 | `robots.txt`, `sitemap.xml` | SEO básico. |

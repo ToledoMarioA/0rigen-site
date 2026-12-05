@@ -10,17 +10,17 @@ import zipfile
 
 ROOT = pathlib.Path(__file__).parent
 HTML = ROOT / "index.html"
-IMG = ROOT / "assets" / "hero-origen.webp"
+IMG = ROOT / "assets" / "hero-bg.webp"
 OUT_SINGLE = ROOT / "index-standalone.html"
 OUT_ZIP = ROOT / "0rigen-site.zip"
-SHIP = ["index.html", "404.html", "favicon.svg", "robots.txt", "sitemap.xml", ".htaccess", "assets/hero-origen.webp"]
+SHIP = ["index.html", "404.html", "favicon.svg", "robots.txt", "sitemap.xml", ".htaccess", "assets/hero-bg.webp", "assets/og-image.jpg"]
 
 
 def standalone() -> None:
     html = HTML.read_text(encoding="utf-8")
     b64 = base64.b64encode(IMG.read_bytes()).decode()
-    html = html.replace('src="assets/hero-origen.webp"', f'src="data:image/webp;base64,{b64}"')
-    html = html.replace('href="assets/hero-origen.webp"', f'href="data:image/webp;base64,{b64}"')
+    html = html.replace('src="assets/hero-bg.webp"', f'src="data:image/webp;base64,{b64}"')
+    html = html.replace('href="assets/hero-bg.webp"', f'href="data:image/webp;base64,{b64}"')
     # el preload del archivo externo ya no aplica
     html = html.replace(
         '<link rel="preload" as="image" href="data:image/webp;base64,' + b64 + '" fetchpriority="high">\n', ""

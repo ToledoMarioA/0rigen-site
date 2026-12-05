@@ -29,7 +29,6 @@ Verificación rápida de todo lo anterior:
 
 - Valorar Formspree para que el formulario llegue por correo en vez de abrir WhatsApp.
 - Transferir el registro a Cloudflare Registrar a partir de febrero de 2027.
-- Regenerar `preview-desktop.png` / `preview-mobile.png` (muestran el WhatsApp anterior).
 
 ---
 
