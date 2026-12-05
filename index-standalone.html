@@ -613,10 +613,10 @@
     let tx = 0, ty = 0, px = 0, py = 0, raf = null;
 
     const tick = () => {
-      px += (tx - px) * 0.06;
-      py += (ty - py) * 0.06;
+      px += (tx - px) * 0.075;
+      py += (ty - py) * 0.075;
       face.style.transform =
-        `translate(-50%,-50%) translate3d(${(px * 7).toFixed(2)}px,${(py * 5).toFixed(2)}px,0)`;
+        `translate(-50%,-50%) translate3d(${(px * 26).toFixed(2)}px,${(py * 19).toFixed(2)}px,0) rotate(${(px * 0.4).toFixed(3)}deg)`;
       const moving = Math.abs(tx - px) > 0.001 || Math.abs(ty - py) > 0.001;
       raf = moving ? requestAnimationFrame(tick) : null;
     };
