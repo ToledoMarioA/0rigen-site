@@ -1,0 +1,4 @@
+# basura local
+.DS_Store
+*.zip
+.tmp-chrome/
